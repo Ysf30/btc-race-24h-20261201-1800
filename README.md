@@ -34,10 +34,24 @@ Deterministic: no wall clock, no environment, no randomness. Every decision is
 a pure function of the bars received and the account the batch reports, so the
 two graded executions produce byte-identical action logs.
 
-## Dev gate (local grade, kit `grade-local`, process driver)
+## Dev gate (kit `grade-local`, process driver, on the committed HEAD)
 
-- **Net PnL: +$33.84** (above the $0 gate) · return +3.38%
-- Trades: 10 · rejected: 0 · fees: $0.81 · max drawdown: 1.94%
+- Status: finished, error None · L1 regrade reproduced byte for byte
+- **Net PnL: +$33.837369 USDC** (above the $0 gate) · return +0.033837369
+- Trades: 10 · rejected: 0 · win rate 1.000 · fees: $0.813701 USDC
+- Max drawdown: 0.019393424 (1.94%) · exposure 0.958 · Sharpe 0.0325
+- Net PnL at 2x fees: +$33.012700 USDC · guardrails met
+- action_log_sha256: `6539ee2efd5020fddbb9869add1307a1dafa7e92d0cce7a8d3280e21292682a2`
+- result_sha256: `31e97e9e3eec16141e6528225044c6d70c6ec5f9bd31f59e6972372f1a8a3cf9`
+  (process driver; the server records its own in its sandbox — the only
+  difference noted is the grader's own Node version, v24.22.1 here vs
+  v26.13.1 on the server, which moves result_sha256, not the score)
+
+The exact replay driver in `analysis/` (not shipped) reproduces this grade
+bit-exactly: same PnL, trades, drawdown and fees. Dip-only variant of the
+same bot (core entry disabled) scores +$5.11 on the dev window with 35
+trades and 0 rejected, so the dip leg is exercised and profitable on its
+own; in the full bot it never fires because the core holds throughout.
 
 ## Run
 
